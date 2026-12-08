@@ -37,7 +37,7 @@ RUN \
   echo "wireguard" >> /etc/modules && \
   echo "**** build coredns from source ****" && \
   COREDNS_VERSION=1.15.0 && \
-  GOLANG_VERSION=1.27.4 && \
+  GOLANG_VERSION=1.27.5 && \
   export GOTOOLCHAIN=go${GOLANG_VERSION} && \
   cd /tmp && \
   git clone --depth 1 --branch v${COREDNS_VERSION} https://github.com/coredns/coredns.git && \

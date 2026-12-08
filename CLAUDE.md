@@ -147,8 +147,10 @@ underlying facts change.
   class of noise out of the blocking tiers.
 - **Scout can match apk fixes against edge's pkgrel, not our branch's.** In Nov
   2026 it said musl CVE-2026-107891 was fixed only in 1.2.6-r6 (edge), but 3.24
-  had already backported the identical patch in 1.2.6-r3. To check, compare the
-  `3.24-stable` APKBUILD in aports and `secdb.alpinelinux.org/v3.24/main.json`.
+  had already backported the identical patch in 1.2.6-r3. It recurred in Dec 2026
+  with busybox CVE-2026-140044 (edge 1.38.0-r9, fixed in 3.24 by 1.37.0-r32).
+  To check, compare the `3.24-stable` APKBUILD in aports and
+  `secdb.alpinelinux.org/v3.24/main.json`.
   Proven false positives go in `vex/` as OpenVEX `not_affected` statements,
   pinned to the exact package purl so each lapses when the package changes.
   `scan.sh` and the weekly workflow honour them; the full report does not.
